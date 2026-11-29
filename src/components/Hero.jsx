@@ -11,11 +11,10 @@ function Hero() {
 
         <div className="space-y-10">
 
-          <div className="inline-flex items-center gap-3 rounded-full border border-white/10 px-5 py-3">
+          {/* DaisyUI Badge */}
+          <div className="badge badge-outline h-auto gap-3 rounded-full border-white/10 px-5 py-3 text-xs font-medium tracking-[0.15em] text-white/60">
             <span className="h-2 w-2 animate-pulse rounded-full bg-accent" />
-            <span className="text-xs font-medium tracking-[0.15em] text-white/60">
-              AVAILABLE FOR OPPORTUNITIES
-            </span>
+            AVAILABLE FOR OPPORTUNITIES
           </div>
 
           <div className="space-y-6">
@@ -40,26 +39,29 @@ function Hero() {
             I enjoy bringing ideas to life through code and creativity.
           </p>
 
+          {/* DaisyUI Buttons */}
           <div className="flex flex-wrap items-center gap-5 pt-2">
+
             <a
               href="#projects"
-              className="inline-flex min-h-14 items-center justify-center gap-4 rounded-full bg-accent px-8 py-4 text-sm font-bold text-[#080a08] transition-all duration-300 hover:scale-[1.03] hover:bg-[#c9ff83]"
+              className="btn h-14 min-h-14 rounded-full border-0 bg-accent px-8 text-sm font-bold text-[#080a08] shadow-none transition-all duration-300 hover:scale-[1.03] hover:bg-[#c9ff83]"
             >
-              Explore My Work
-              <span className="text-lg">↗</span>
+              Explore My Work ↗
             </a>
 
             <a
               href="#contact"
-              className="inline-flex min-h-14 items-center justify-center rounded-full border border-white/15 px-8 py-4 text-sm font-semibold text-white transition-all duration-300 hover:border-accent hover:text-accent"
+              className="btn h-14 min-h-14 rounded-full border border-white/15 bg-transparent px-8 text-sm font-semibold text-white shadow-none transition-all duration-300 hover:border-accent hover:bg-transparent hover:text-accent"
             >
               Get In Touch
             </a>
+
           </div>
 
           <div className="flex flex-wrap items-center gap-8 border-t border-white/10 pt-8">
+
             <a
-              href="https://github.com/"
+              href="https://github.com/dsouzanathan2910-byte"
               target="_blank"
               rel="noreferrer"
               className="text-sm text-white/50 transition-colors hover:text-accent"
@@ -68,7 +70,7 @@ function Hero() {
             </a>
 
             <a
-              href="https://www.linkedin.com/"
+              href="https://www.linkedin.com/in/nathan-d-souza-556443289/"
               target="_blank"
               rel="noreferrer"
               className="text-sm text-white/50 transition-colors hover:text-accent"
@@ -77,23 +79,20 @@ function Hero() {
             </a>
 
             <a
-              href="mailto:your-email@example.com"
+              href="mailto:dsouzanathan2910@gmail.com"
               className="text-sm text-white/50 transition-colors hover:text-accent"
             >
               Email ↗
             </a>
+
           </div>
         </div>
 
-        {/* Profile photograph */}
+        {/* Profile Photograph */}
 
         <div className="relative mx-auto w-full max-w-[460px]">
 
-          {/* Outer accent frame */}
-
           <div className="absolute -inset-5 rounded-full border border-accent/20" />
-
-          {/* Profile image */}
 
           <div className="relative aspect-square overflow-hidden rounded-full border border-white/15 bg-[#121610] shadow-[0_0_80px_rgba(182,255,92,0.08)]">
 
@@ -105,7 +104,7 @@ function Hero() {
 
           </div>
 
-          {/* Image label */}
+          {/* Image Label */}
 
           <div className="absolute bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/10 bg-[#080a08]/90 px-7 py-4 shadow-2xl backdrop-blur-md">
             <p className="font-heading text-sm font-semibold tracking-widest text-white">
@@ -113,7 +112,7 @@ function Hero() {
             </p>
           </div>
 
-          {/* Focus card */}
+          {/* Focus Card */}
 
           <div className="absolute -bottom-8 -right-4 rounded-2xl border border-white/10 bg-[#151a12] px-6 py-4 shadow-2xl sm:-right-8">
             <p className="text-xs tracking-wider text-white/40">

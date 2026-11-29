@@ -43,6 +43,7 @@ function Contact() {
       <div className="mx-auto max-w-7xl">
 
         {/* Section Heading */}
+
         <div className="mb-16">
           <p className="mb-5 text-sm font-semibold uppercase tracking-[0.3em] text-accent">
             05 / Get In Touch
@@ -62,6 +63,7 @@ function Contact() {
         <div className="grid gap-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
 
           {/* Contact Information */}
+
           <div className="space-y-12">
 
             <div>
@@ -90,7 +92,7 @@ function Contact() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="GitHub"
-                  className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 text-sm font-bold text-white/60 transition-all hover:border-accent hover:text-accent"
+                  className="btn btn-square h-14 min-h-14 w-14 rounded-2xl border border-white/10 bg-transparent text-sm font-bold text-white/60 shadow-none hover:border-accent hover:bg-transparent hover:text-accent"
                 >
                   GH
                 </a>
@@ -100,7 +102,7 @@ function Contact() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="LinkedIn"
-                  className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 text-lg font-bold text-white/60 transition-all hover:border-accent hover:text-accent"
+                  className="btn btn-square h-14 min-h-14 w-14 rounded-2xl border border-white/10 bg-transparent text-lg font-bold text-white/60 shadow-none hover:border-accent hover:bg-transparent hover:text-accent"
                 >
                   in
                 </a>
@@ -108,7 +110,7 @@ function Contact() {
                 <a
                   href={`mailto:${emailAddress}`}
                   aria-label="Email"
-                  className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 text-white/60 transition-all hover:border-accent hover:text-accent"
+                  className="btn btn-square h-14 min-h-14 w-14 rounded-2xl border border-white/10 bg-transparent text-white/60 shadow-none hover:border-accent hover:bg-transparent hover:text-accent"
                 >
                   <Mail size={22} />
                 </a>
@@ -116,117 +118,139 @@ function Contact() {
               </div>
             </div>
 
-            {/* Availability Card */}
-            <div className="rounded-3xl border border-accent/20 bg-accent/[0.04] p-8 sm:p-10">
-              <span className="mb-5 block h-2 w-2 rounded-full bg-accent" />
+            {/* DaisyUI Availability Card */}
 
-              <h3 className="font-heading text-xl font-semibold">
-                Open to opportunities
-              </h3>
+            <div className="card rounded-3xl border border-accent/20 bg-accent/[0.04] shadow-none">
+              <div className="card-body gap-4 p-8 sm:p-10">
 
-              <p className="mt-4 text-sm leading-7 text-white/50">
-                Interested in internships, collaborations and
-                opportunities to work on meaningful projects.
-              </p>
+                <span className="badge badge-success badge-xs" />
+
+                <h3 className="card-title font-heading text-xl font-semibold">
+                  Open to opportunities
+                </h3>
+
+                <p className="text-sm leading-7 text-white/50">
+                  Interested in internships, collaborations and
+                  opportunities to work on meaningful projects.
+                </p>
+
+              </div>
             </div>
 
           </div>
 
-          {/* Contact Form */}
+          {/* DaisyUI Contact Form */}
+
           <form
             onSubmit={handleSubmit}
-            className="space-y-8 rounded-3xl border border-white/10 bg-card-bg p-7 sm:p-10 lg:p-12"
+            className="card rounded-3xl border border-white/10 bg-card-bg shadow-none"
           >
+            <div className="card-body gap-8 p-7 sm:p-10 lg:p-12">
 
-            <div className="grid gap-8 sm:grid-cols-2">
+              <div className="grid gap-8 sm:grid-cols-2">
 
-              <div className="space-y-3">
-                <label htmlFor="name" className="text-sm text-white/60">
-                  Your Name
+                {/* DaisyUI Input */}
+
+                <fieldset className="fieldset gap-3">
+                  <label htmlFor="name" className="fieldset-legend text-sm font-normal text-white/60">
+                    Your Name
+                  </label>
+
+                  <input
+                    id="name"
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Your name"
+                    required
+                    className="input input-bordered h-14 w-full rounded-xl border-white/10 bg-white/[0.03] px-5 text-base text-white outline-none placeholder:text-white/20 focus:border-accent focus:outline-none"
+                  />
+                </fieldset>
+
+                {/* DaisyUI Input */}
+
+                <fieldset className="fieldset gap-3">
+                  <label htmlFor="email" className="fieldset-legend text-sm font-normal text-white/60">
+                    Email Address
+                  </label>
+
+                  <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="you@example.com"
+                    required
+                    className="input input-bordered h-14 w-full rounded-xl border-white/10 bg-white/[0.03] px-5 text-base text-white outline-none placeholder:text-white/20 focus:border-accent focus:outline-none"
+                  />
+                </fieldset>
+
+              </div>
+
+              {/* DaisyUI Input */}
+
+              <fieldset className="fieldset gap-3">
+                <label htmlFor="subject" className="fieldset-legend text-sm font-normal text-white/60">
+                  Subject
                 </label>
 
                 <input
-                  id="name"
+                  id="subject"
                   type="text"
-                  name="name"
-                  value={formData.name}
+                  name="subject"
+                  value={formData.subject}
                   onChange={handleChange}
-                  placeholder="Your name"
+                  placeholder="What's this about?"
                   required
-                  className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-5 py-4 text-base text-white outline-none placeholder:text-white/20 focus:border-accent"
+                  className="input input-bordered h-14 w-full rounded-xl border-white/10 bg-white/[0.03] px-5 text-base text-white outline-none placeholder:text-white/20 focus:border-accent focus:outline-none"
                 />
-              </div>
+              </fieldset>
 
-              <div className="space-y-3">
-                <label htmlFor="email" className="text-sm text-white/60">
-                  Email Address
+              {/* DaisyUI Textarea */}
+
+              <fieldset className="fieldset gap-3">
+                <label htmlFor="message" className="fieldset-legend text-sm font-normal text-white/60">
+                  Your Message
                 </label>
 
-                <input
-                  id="email"
-                  type="email"
-                  name="email"
-                  value={formData.email}
+                <textarea
+                  id="message"
+                  name="message"
+                  value={formData.message}
                   onChange={handleChange}
-                  placeholder="you@example.com"
+                  placeholder="Tell me about your idea..."
+                  rows={5}
                   required
-                  className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-5 py-4 text-base text-white outline-none placeholder:text-white/20 focus:border-accent"
+                  className="textarea textarea-bordered min-h-36 w-full resize-y rounded-xl border-white/10 bg-white/[0.03] px-5 py-4 text-base leading-7 text-white outline-none placeholder:text-white/20 focus:border-accent focus:outline-none"
                 />
-              </div>
+              </fieldset>
 
-            </div>
+              {/* DaisyUI Button */}
 
-            <div className="space-y-3">
-              <label htmlFor="subject" className="text-sm text-white/60">
-                Subject
-              </label>
-
-              <input
-                id="subject"
-                type="text"
-                name="subject"
-                value={formData.subject}
-                onChange={handleChange}
-                placeholder="What's this about?"
-                required
-                className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-5 py-4 text-base text-white outline-none placeholder:text-white/20 focus:border-accent"
-              />
-            </div>
-
-            <div className="space-y-3">
-              <label htmlFor="message" className="text-sm text-white/60">
-                Your Message
-              </label>
-
-              <textarea
-                id="message"
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                placeholder="Tell me about your idea..."
-                rows={5}
-                required
-                className="w-full resize-y rounded-xl border border-white/10 bg-white/[0.03] px-5 py-4 text-base leading-7 text-white outline-none placeholder:text-white/20 focus:border-accent"
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="inline-flex min-h-14 w-full items-center justify-center gap-4 rounded-xl bg-accent px-8 py-4 font-semibold text-[#080a08] transition-all hover:bg-[#c9ff83] sm:w-auto"
-            >
-              Send Message
-              <Send size={17} />
-            </button>
-
-            {submitted && (
-              <p
-                className="text-sm font-medium leading-7 text-accent"
-                role="status"
+              <button
+                type="submit"
+                className="btn min-h-14 w-full rounded-xl border-accent bg-accent px-8 text-base font-semibold text-[#080a08] shadow-none transition-all hover:border-[#c9ff83] hover:bg-[#c9ff83] sm:w-auto"
               >
-                ✓ Message sent successfully! Thank you for reaching out.
-              </p>
-            )}
+                Send Message
+                <Send size={17} />
+              </button>
 
+              {/* DaisyUI Alert */}
+
+              {submitted && (
+                <div
+                  className="alert border border-accent/20 bg-accent/[0.06] text-accent"
+                  role="status"
+                >
+                  <span>
+                    ✓ Message sent successfully! Thank you for reaching out.
+                  </span>
+                </div>
+              )}
+
+            </div>
           </form>
 
         </div>

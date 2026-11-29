@@ -77,7 +77,7 @@ function Projects() {
     <section id="projects" className="px-6 py-32 lg:px-12">
       <div className="mx-auto max-w-7xl">
 
-        {/* Section heading */}
+        {/* Section Heading */}
 
         <div className="mb-16">
           <p className="mb-5 text-sm font-semibold uppercase tracking-[0.3em] text-accent">
@@ -97,7 +97,7 @@ function Projects() {
           </div>
         </div>
 
-        {/* Project filters */}
+        {/* DaisyUI Filter Buttons */}
 
         <div className="mb-14 flex flex-wrap gap-3">
           {filters.map((filter) => (
@@ -106,10 +106,10 @@ function Projects() {
               type="button"
               onClick={() => setActiveFilter(filter)}
               aria-pressed={activeFilter === filter}
-              className={`rounded-full px-6 py-3 text-sm font-medium transition-all duration-300 ${
+              className={`btn h-12 min-h-12 rounded-full border px-6 text-sm font-medium shadow-none transition-all duration-300 ${
                 activeFilter === filter
-                  ? 'bg-accent text-[#080a08]'
-                  : 'border border-white/10 text-white/60 hover:border-accent/50 hover:text-accent'
+                  ? 'border-accent bg-accent text-[#080a08] hover:border-accent hover:bg-accent/90'
+                  : 'border-white/10 bg-transparent text-white/60 hover:border-accent/50 hover:bg-transparent hover:text-accent'
               }`}
             >
               {filter}
@@ -117,18 +117,19 @@ function Projects() {
           ))}
         </div>
 
-        {/* Projects grid */}
+        {/* DaisyUI Project Cards */}
 
         <div className="grid gap-8 md:grid-cols-2">
+
           {filteredProjects.map((project) => (
             <article
               key={project.id}
-              className="group overflow-hidden rounded-3xl border border-white/10 bg-card-bg transition-all duration-500 hover:-translate-y-2 hover:border-accent/40"
+              className="card group overflow-hidden rounded-3xl border border-white/10 bg-card-bg shadow-none transition-all duration-500 hover:-translate-y-2 hover:border-accent/40"
             >
 
-              {/* Project cover image */}
+              {/* DaisyUI Figure */}
 
-              <div
+              <figure
                 className={`relative aspect-[16/9] overflow-hidden bg-gradient-to-br ${project.visual}`}
               >
                 <img
@@ -143,8 +144,10 @@ function Projects() {
 
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25" />
 
+                {/* DaisyUI Badge */}
+
                 <div className="absolute left-7 top-7">
-                  <span className="rounded-full border border-white/15 bg-black/40 px-4 py-2 text-[10px] font-semibold tracking-[0.2em] text-white/80 backdrop-blur-sm">
+                  <span className="badge badge-outline h-auto rounded-full border-white/20 bg-black/40 px-4 py-3 text-[10px] font-semibold tracking-[0.2em] text-white/80 backdrop-blur-sm">
                     {project.type}
                   </span>
                 </div>
@@ -152,14 +155,15 @@ function Projects() {
                 <span className="absolute bottom-7 right-8 font-heading text-sm tracking-widest text-white/70">
                   PROJECT / {project.number}
                 </span>
-              </div>
+              </figure>
 
-              {/* Project information */}
+              {/* DaisyUI Card Body */}
 
-              <div className="space-y-7 p-7 sm:p-10">
+              <div className="card-body gap-7 p-7 sm:p-10">
+
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-4">
-                    <h3 className="font-heading text-3xl font-bold transition-colors group-hover:text-accent">
+                    <h3 className="card-title font-heading text-3xl font-bold transition-colors group-hover:text-accent">
                       {project.name}
                     </h3>
 
@@ -174,22 +178,24 @@ function Projects() {
                 </div>
 
                 <div className="flex flex-wrap gap-3 border-t border-white/10 pt-7">
+
                   {project.technologies.map((technology) => (
                     <span
                       key={technology}
-                      className="rounded-lg bg-white/[0.04] px-4 py-2 text-xs text-white/60"
+                      className="badge badge-ghost h-auto rounded-lg bg-white/[0.04] px-4 py-3 text-xs text-white/60"
                     >
                       {technology}
                     </span>
                   ))}
+
                 </div>
               </div>
-
             </article>
           ))}
+
         </div>
 
-        {/* Bottom note */}
+        {/* Bottom Note */}
 
         <div className="mt-16 border-t border-white/10 pt-8">
           <p className="text-sm leading-7 text-white/40">
@@ -204,4 +210,3 @@ function Projects() {
 }
 
 export default Projects
-    

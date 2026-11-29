@@ -22,6 +22,8 @@ function Skills() {
     <section id="skills" className="px-6 py-32 lg:px-12">
       <div className="mx-auto max-w-7xl">
 
+        {/* Section Heading */}
+
         <div className="mb-16 max-w-2xl">
           <p className="mb-5 text-sm font-semibold uppercase tracking-[0.3em] text-accent">
             02 / My Skills
@@ -38,36 +40,44 @@ function Skills() {
           </p>
         </div>
 
+        {/* DaisyUI Card Components */}
+
         <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
 
           {skillGroups.map((group, index) => (
             <div
               key={group.title}
-              className="rounded-3xl border border-white/10 bg-card-bg p-8 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 sm:p-10"
+              className="card rounded-3xl border border-white/10 bg-card-bg shadow-none transition-all duration-300 hover:-translate-y-1 hover:border-accent/40"
             >
-              <p className="mb-8 text-sm tracking-widest text-accent">
-                0{index + 1}
-              </p>
+              <div className="card-body p-8 sm:p-10">
 
-              <h3 className="font-heading text-2xl font-semibold">
-                {group.title}
-              </h3>
+                <p className="text-sm tracking-widest text-accent">
+                  0{index + 1}
+                </p>
 
-              <p className="mt-4 min-h-14 text-sm leading-7 text-white/40">
-                {group.description}
-              </p>
+                <h3 className="card-title mt-3 font-heading text-2xl font-semibold text-white">
+                  {group.title}
+                </h3>
 
-              <div className="my-8 h-px bg-white/10" />
+                <p className="mt-2 min-h-14 text-sm leading-7 text-white/40">
+                  {group.description}
+                </p>
 
-              <div className="flex flex-wrap gap-3">
-                {group.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-full border border-white/10 px-4 py-2.5 text-sm text-white/70 transition-colors hover:border-accent/50 hover:text-accent"
-                  >
-                    {skill}
-                  </span>
-                ))}
+                <div className="divider my-2 before:bg-white/10 after:bg-white/10" />
+
+                {/* DaisyUI Badge Components */}
+
+                <div className="flex flex-wrap gap-3">
+                  {group.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="badge badge-outline h-auto rounded-full border-white/15 px-4 py-3 text-sm text-white/70 transition-colors hover:border-accent/50 hover:text-accent"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+
               </div>
             </div>
           ))}

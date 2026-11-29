@@ -26,6 +26,8 @@ function Education() {
     <section id="education" className="px-6 py-32 lg:px-12">
       <div className="mx-auto max-w-7xl">
 
+        {/* Section Heading */}
+
         <div className="mb-16">
           <p className="mb-5 text-sm font-semibold uppercase tracking-[0.3em] text-accent">
             04 / My Journey
@@ -52,34 +54,46 @@ function Education() {
             </h3>
 
             <div className="space-y-6">
+
               {education.map((item) => (
                 <article
                   key={item.degree}
-                  className="rounded-3xl border border-white/10 bg-card-bg p-8 transition-colors hover:border-accent/40 sm:p-10"
+                  className="card rounded-3xl border border-white/10 bg-card-bg shadow-none transition-all duration-300 hover:border-accent/40"
                 >
-                  <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-                    <span className="text-sm font-medium text-accent">
-                      {item.period}
-                    </span>
+                  <div className="card-body gap-5 p-8 sm:p-10">
 
-                    <span className="rounded-full border border-accent/20 px-4 py-2 text-[10px] tracking-widest text-accent">
-                      {item.status}
-                    </span>
+                    <div className="flex flex-wrap items-center justify-between gap-4">
+
+                      <span className="text-sm font-medium text-accent">
+                        {item.period}
+                      </span>
+
+                      {/* DaisyUI Badge */}
+
+                      <span className="badge badge-outline h-auto rounded-full border-accent/30 px-4 py-2 text-[10px] tracking-widest text-accent">
+                        {item.status}
+                      </span>
+
+                    </div>
+
+                    {/* DaisyUI Card Title */}
+
+                    <h4 className="card-title font-heading text-2xl font-semibold leading-snug">
+                      {item.degree}
+                    </h4>
+
+                    <p className="text-base text-white/60">
+                      {item.institution}
+                    </p>
+
+                    <p className="text-sm leading-8 text-white/40">
+                      {item.description}
+                    </p>
+
                   </div>
-
-                  <h4 className="font-heading text-2xl font-semibold leading-snug">
-                    {item.degree}
-                  </h4>
-
-                  <p className="mt-4 text-base text-white/60">
-                    {item.institution}
-                  </p>
-
-                  <p className="mt-6 text-sm leading-8 text-white/40">
-                    {item.description}
-                  </p>
                 </article>
               ))}
+
             </div>
           </div>
 
@@ -91,34 +105,46 @@ function Education() {
             </h3>
 
             <div className="space-y-6">
+
               {experience.map((item) => (
                 <article
                   key={item.role}
-                  className="rounded-3xl border border-white/10 bg-card-bg p-8 transition-colors hover:border-accent/40 sm:p-10"
+                  className="card rounded-3xl border border-white/10 bg-card-bg shadow-none transition-all duration-300 hover:border-accent/40"
                 >
-                  <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-                    <span className="text-sm font-medium text-accent">
-                      {item.period}
-                    </span>
+                  <div className="card-body gap-5 p-8 sm:p-10">
 
-                    <span className="rounded-full border border-white/10 px-4 py-2 text-[10px] tracking-widest text-white/50">
-                      {item.status}
-                    </span>
+                    <div className="flex flex-wrap items-center justify-between gap-4">
+
+                      <span className="text-sm font-medium text-accent">
+                        {item.period}
+                      </span>
+
+                      {/* DaisyUI Badge */}
+
+                      <span className="badge badge-outline h-auto rounded-full border-white/15 px-4 py-2 text-[10px] tracking-widest text-white/50">
+                        {item.status}
+                      </span>
+
+                    </div>
+
+                    {/* DaisyUI Card Title */}
+
+                    <h4 className="card-title font-heading text-2xl font-semibold leading-snug">
+                      {item.role}
+                    </h4>
+
+                    <p className="text-base text-white/60">
+                      {item.organization}
+                    </p>
+
+                    <p className="text-sm leading-8 text-white/40">
+                      {item.description}
+                    </p>
+
                   </div>
-
-                  <h4 className="font-heading text-2xl font-semibold leading-snug">
-                    {item.role}
-                  </h4>
-
-                  <p className="mt-4 text-base text-white/60">
-                    {item.organization}
-                  </p>
-
-                  <p className="mt-6 text-sm leading-8 text-white/40">
-                    {item.description}
-                  </p>
                 </article>
               ))}
+
             </div>
           </div>
 
