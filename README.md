@@ -7,8 +7,7 @@ Designed with a minimal dark aesthetic, vibrant lime accents, smooth interaction
 
 ## 🌐 Live Website
 
-[View My Portfolio](https://nathanportfolio.vercel.app)
-
+[View My Portfolio](https://nathanportfolio-rouge.vercel.app/)
 ## ✨ Features
 
 - Modern and responsive user interface
